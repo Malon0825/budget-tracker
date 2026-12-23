@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">"Budget"</string>
+    <string name="main_activity_title">"Budget"</string>
+    <string name="tile_talk">Talk to Budget</string>
+    <string name="widget_name">Budget status</string>
+    <string name="widget_description">Today\'s status in one word, with Log a spend and Talk. No amounts.</string>
+</resources>

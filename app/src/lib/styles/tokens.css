@@ -1,0 +1,36 @@
+/* Design tokens (PLAN §6A.1, §6C, §9 UI design). Colours are fixed: do not invent new status colours. */
+:root{
+  /* ground and ink */
+  --bg:#07070A;
+  --ink:#F4F4F6;
+  --ink-2:rgba(244,244,246,.66);
+  --ink-3:rgba(244,244,246,.55);
+  --glass-bg:rgba(255,255,255,.065);
+  --glass-line:rgba(255,255,255,.09);
+  --dock-bg:rgba(22,22,28,.72);
+
+  /* status language: colour + icon + word, never colour alone */
+  --ok:#34D399;    --ok-ink:#05271B;
+  --win:#C8F27D;   --win-ink:#1B2608;
+  --watch:#FFC046; --watch-ink:#2E1F00;
+  --over:#FF5C5C;  --over-ink:#2E0505;
+  --act:#FF3B3B;
+  --set:#7AA2FF;   --set-soft:#A9C2FF;
+  --learn:rgba(244,244,246,.35);
+
+  /* never status: orange is for actions, violet is the coach */
+  --action:#FF6A2B; --action-ink:#FF8A55;
+  --coach:#8B7BFF;  --coach-soft:#C9BFFF;
+
+  /* edge to edge (§6C): the injected variable comes first, because WebView < 140
+     can report a wrong env(safe-area-inset-top) */
+  --sat:max(var(--safe-area-inset-top,0px),env(safe-area-inset-top,0px));
+  --sab:max(var(--safe-area-inset-bottom,0px),env(safe-area-inset-bottom,0px));
+  --sal:max(var(--safe-area-inset-left,0px),env(safe-area-inset-left,0px));
+  --sar:max(var(--safe-area-inset-right,0px),env(safe-area-inset-right,0px));
+
+  /* page gutter: 18px on a phone; wider screens keep one readable 600px column */
+  --gut:max(18px,calc((100vw - 600px) / 2));
+
+  --font:'Plus Jakarta Sans Variable','Plus Jakarta Sans',system-ui,sans-serif;
+}

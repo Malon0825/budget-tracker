@@ -1,0 +1,29 @@
+[package]
+name = "budget-tracker"
+version = "1.0.0"
+description = "Personal budget tracker (Android)"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+# The `_lib` suffix keeps the lib name distinct from the bin name (Windows cargo issue #8519).
+name = "budget_tracker_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.8", features = [] }
+
+[dependencies]
+budget-core = { path = "../../crates/core" }
+budget-db = { path = "../../crates/db" }
+budget-ai = { path = "../../crates/ai", features = ["download"] }
+tauri = { version = "2.13", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4.42", default-features = false, features = ["std", "clock"] }
+
+# On the phone the assistant can load the on-device model (llama.cpp, PLAN §9A.2).
+[target.'cfg(target_os = "android")'.dependencies]
+budget-ai = { path = "../../crates/ai", features = ["llm"] }

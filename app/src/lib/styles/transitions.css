@@ -1,0 +1,22 @@
+/* App-side motion (PLAN §6B.2, §6B.4), next to the ported design CSS. */
+/* Dialogs and "Why?": fade + scale 92% → 100% (§6B.2). */
+@keyframes dlg-in{from{opacity:0;transform:scale(.92)}}
+@keyframes dlg-scrim{from{opacity:0}}
+/* Navigation runs from motion.ts. The tapped card growing under the page that opens from it: */
+.grow-box{position:absolute;inset:0;transform-origin:0 0;pointer-events:none}
+/* Under an opaque page: not drawn, and its idle loops cost nothing. Unlike display:none, coming
+   back doesn't replay the entrances. */
+.covered{visibility:hidden}
+.covered *,.covered *::before,.covered *::after{animation-play-state:paused!important}
+.app:has(>.covered)>.topfade{visibility:hidden}
+/* Idle loops pause in the background (§6B.4 rule 5). */
+html.paused *,html.paused *::before,html.paused *::after{animation-play-state:paused!important}
+/* Number roll (§6B.3): changed digits slide to their new value. */
+.roll{position:relative;display:inline-flex;white-space:pre;font-variant-numeric:tabular-nums}
+.roll .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.roll .d{display:inline-block;height:1.15em;line-height:1.15em;overflow:hidden;vertical-align:bottom}
+.roll .s{display:flex;flex-direction:column;transition:transform .7s cubic-bezier(.2,0,0,1)}
+.roll .s>span{height:1.15em}
+@media (prefers-reduced-motion:reduce){
+  .roll .s{transition:none}
+}

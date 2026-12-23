@@ -1,0 +1,14 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Dark only. The window background matches the app ground (#07070A, PLAN §6C) so
+         nothing white shows before the WebView paints. -->
+    <style name="Theme.budget_tracker" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:windowBackground">@color/app_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <!-- Launch screen (Android 12+): the wallet on the app ground, not the masked icon. -->
+        <item name="android:windowSplashScreenBackground" tools:targetApi="s">@color/app_bg</item>
+        <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="s">@drawable/splash_icon</item>
+        <item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="p">always</item>
+    </style>
+</resources>

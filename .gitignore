@@ -1,0 +1,37 @@
+# Rust
+target/
+
+# Node / frontend
+node_modules/
+dist/
+.svelte-kit/
+*.tsbuildinfo
+
+# Tauri / Android build output
+app/src-tauri/gen/android/**/build/
+app/src-tauri/gen/android/.gradle/
+app/src-tauri/gen/android/local.properties
+*.apk
+*.aab
+
+# Secrets and signing (never commit)
+.env
+.env.*
+*.keystore
+*.jks
+keystore.properties
+
+# Downloaded models
+*.gguf
+*.onnx
+*.bin
+
+# Design previews and Python cache
+design/_preview/
+__pycache__/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

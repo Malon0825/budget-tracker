@@ -1,0 +1,37 @@
+/* Shared base styles, from the screens' <helmet> styles in design/*.dc.html */
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+#app{height:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+/* No backdrop blur here: only the soft background light sits behind a card, so blurring it changes
+   nothing you can see, while every card costs the GPU a blur on every frame. The dock has the one
+   real blur, because content scrolls under it. */
+/* The glass itself: light enters at the top left, thins out, and catches the far edge again; a bright
+   upper rim and a faint inner glow give it thickness. All static, painted once. */
+.glass{background:linear-gradient(150deg,rgba(255,255,255,.125) 0%,rgba(255,255,255,.06) 30%,rgba(255,255,255,.042) 68%,rgba(255,255,255,.085) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 1px rgba(255,255,255,.075),inset 0 -14px 22px -18px rgba(255,255,255,.16),0 10px 30px rgba(0,0,0,.35)}
+/* While the keyboard is up, the room goes to what is being typed (insets.ts). */
+html.kb{height:calc(100% - var(--kbh,0px));--sab:0px}
+html.kb .scroll{padding-bottom:16px!important}
+html.kb .dock,html.kb .botfade,html.kb main.page-push::after{display:none!important}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.lbl{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+.dot{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.tint{transition:background .9s ease,background-color .9s ease,color .5s ease,fill .6s ease,stroke .6s ease,width .6s cubic-bezier(.2,.9,.3,1),box-shadow .9s ease}
+.orb{transition:background-color 1.6s ease}
+.coach-orb{position:relative;background:conic-gradient(from 0deg,#8B7BFF,#C9BFFF,#6D4CFF,#8B7BFF);box-shadow:0 0 14px rgba(139,123,255,.45);animation:spin 6s linear infinite}
+.coach-orb::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 26px rgba(139,123,255,.85);animation:m-breathe 3.4s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes m-breathe{0%,100%{opacity:0}50%{opacity:1}}
+/* Soft light: a gradient with the falloff of a blurred disc, drawn once. A live blur(95px) on a
+   drifting element is worked out again on every frame. Same box as the disc; --g is its colour. */
+@property --g{syntax:"<color>";inherits:true;initial-value:transparent}
+.glow-soft::before{content:"";position:absolute;inset:-72.5%;background:radial-gradient(closest-side,color-mix(in srgb,var(--g) 74.4%,transparent) 0%,color-mix(in srgb,var(--g) 71.6%,transparent) 10%,color-mix(in srgb,var(--g) 63.6%,transparent) 20%,color-mix(in srgb,var(--g) 51.8%,transparent) 30%,color-mix(in srgb,var(--g) 38.3%,transparent) 40%,color-mix(in srgb,var(--g) 25.4%,transparent) 50%,color-mix(in srgb,var(--g) 15%,transparent) 60%,color-mix(in srgb,var(--g) 7.8%,transparent) 70%,color-mix(in srgb,var(--g) 3.6%,transparent) 80%,color-mix(in srgb,var(--g) 1.4%,transparent) 90%,transparent 100%)}
+.scroll>*{flex-shrink:0}
+.scroll::-webkit-scrollbar{display:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--action-ink);outline-offset:2px}
+/* `act` pulses once when it appears, nothing else blinks (§6A.3). */
+.act-once{animation:act-once .9s cubic-bezier(.2,0,0,1) 1 backwards}
+@keyframes act-once{0%{box-shadow:0 0 0 0 rgba(255,59,59,.7)}100%{box-shadow:0 0 0 14px rgba(255,59,59,0)}}
+@media (prefers-reduced-motion:reduce){.dot,.coach-orb,.coach-orb::after,.act-once{animation:none}.tint,.orb{transition:none}}
