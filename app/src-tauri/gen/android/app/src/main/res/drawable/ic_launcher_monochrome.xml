@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Themed icon (Android 13+): the system tints it. Drawn from icons/source/silhouette.jpg. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="1024"
+    android:viewportHeight="1024">
+    <group android:pivotX="512" android:pivotY="512" android:scaleX="0.937" android:scaleY="0.937">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:fillType="evenOdd"
+            android:pathData="M262,378 C262,350 285,333 328,333 H406 A116,116 0 0 1 618,333 H658 A46,47 0 0 1 704,380 V396 A48,52 0 0 1 740,448 V704 A52,55 0 0 1 688,759 H318 A56,56 0 0 1 262,703 Z M328,353 H399 A116,116 0 0 0 397,394 H328 C300,394 283,386 283,373 C283,361 300,353 328,353 Z M625,353 H656 A28,28 0 0 1 684,381 V394 H627 A116,116 0 0 0 625,353 Z M740,486 C754,488 762,498 762,513 V612 C762,628 752,635 740,636 Z M740,498 C744,499 746,502 746,506 C746,515 735,521 712,521 H647 A58,58 0 0 0 647,637 H712 C724,637 733,637 740,636 V650 C733,652 725,653 712,653 H647 A74,74 0 0 1 647,505 H712 C725,505 735,502 740,498 Z M618,581 A27,27 0 1 0 672,581 A27,27 0 1 0 618,581 Z" />
+    </group>
+</vector>

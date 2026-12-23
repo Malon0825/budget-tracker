@@ -1,0 +1,40 @@
+[package]
+name = "budget-ai"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "On-device AI glue: number guard, tools, typed quick-add parsing, eval harness. The model runtime (llama-cpp-2) plugs in behind a trait."
+
+[lib]
+name = "budget_ai"
+
+[dependencies]
+budget-core = { path = "../core" }
+serde_json = "1"
+chrono = { version = "0.4.42", default-features = false, features = ["std"] }
+sha2 = "0.11"
+# Model downloads over HTTPS (§9A.2); only the app turns this on.
+ureq = { version = "3.6", optional = true }
+# The on-device model (PLAN §9A.2). Off by default: building llama.cpp needs the NDK and
+# CMake (the Android build turns it on); static libc++ so the app does not crash at launch (§9).
+# Pinned to llama-cpp-rs main (0.1.162, unreleased): its llama.cpp (4 Dec) knows the `lfm3`
+# architecture of LFM3-1.7B and LFM3-VL-2B; 0.1.161 on crates.io fails to load them (PLAN §12.7).
+llama-cpp-2 = { git = "https://github.com/utilityai/llama-cpp-rs", rev = "fb453e222eb4be31d09e9908af2e3124495bcc3e", optional = true, default-features = false, features = ["android-static-stdcxx", "common", "mtmd"] }
+
+[features]
+llm = ["dep:llama-cpp-2"]
+download = ["dep:ureq"]
+
+[[example]]
+name = "bakeoff"
+required-features = ["llm"]
+
+[[example]]
+name = "receipts"
+required-features = ["llm"]
+
+[[example]]
+name = "place"
+required-features = ["llm"]

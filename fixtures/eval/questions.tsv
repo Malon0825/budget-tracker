@@ -1,0 +1,33 @@
+# question	expected route
+How much did I spend today?	SpendTotal today -
+magkano nagastos ko sa gasolina this month	SpendTotal this_month - fuel
+How much on wants this week?	SpendTotal this_week wants
+Can I still spend tonight?	SafeToSpend
+this month vs last month	Compare this_month last_month
+ano binili ko kahapon	List yesterday
+When am I debt-free?	LoanStatus
+Am I on track?	BudgetStatus
+magkano gastos ko since sahod	SpendTotal this_pay_period -
+how much did I spend yesterday	SpendTotal yesterday -
+magkano nagastos ko ngayong linggo	SpendTotal this_week -
+how much on food last month	SpendTotal last_month needs
+how much on netflix and spotify this month	SpendTotal this_month subscriptions
+pwede ko pang gastusin ngayon?	SafeToSpend
+what's safe to spend until payday	SafeToSpend
+compare this pay with last pay	Compare this_pay_period last_pay_period
+what did I buy today	List today
+list last weekend	List last_weekend
+how much do I still owe on my loans	LoanStatus
+magkano pa utang ko	LoanStatus
+okay ba budget ko	BudgetStatus
+am i ok today	BudgetStatus
+how much on the motor last cutoff	SpendTotal last_pay_period motorcycle
+magkano nagastos namin sa sine last month?	SpendTotal last_month - cinema
+how much on grab this week	SpendTotal this_week - commute
+magkano sa milk tea ngayong buwan	SpendTotal this_month - coffee
+Why is safe-to-spend low?	WhySafe
+bakit ang konti ng safe to spend ko	WhySafe
+why so low today	WhySafe
+What if I add 2000 to the laptop loan?	WhatIf 200000 once
+paano kung 1k pa bawat hulog sa utang	WhatIf 100000 each
+what if I pay 500 more every month on my loan	WhatIf 50000 each

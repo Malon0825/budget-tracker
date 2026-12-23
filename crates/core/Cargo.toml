@@ -1,0 +1,19 @@
+[package]
+name = "budget-core"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Pure budgeting logic: money in integer centavos, pay periods, budgets, pace, loans, cards, goals. No Tauri dependency."
+
+[lib]
+name = "budget_core"
+
+[dependencies]
+chrono = { version = "0.4.42", default-features = false, features = ["std", "clock", "serde"] }
+serde = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+proptest = "1.9"
+serde_json = "1"

@@ -1,0 +1,204 @@
+{
+ "supermarket": {
+  "items": [
+   {
+    "name": "RICE DINORADO 5KG",
+    "qty": 1,
+    "amount": 32500
+   },
+   {
+    "name": "EGGS LARGE 12S",
+    "qty": 1,
+    "amount": 9600
+   },
+   {
+    "name": "BEAR BRAND 320G",
+    "qty": 1,
+    "amount": 8250
+   },
+   {
+    "name": "SARDINES 155G",
+    "qty": 3,
+    "amount": 6600
+   },
+   {
+    "name": "PANCIT CANTON",
+    "qty": 4,
+    "amount": 7200
+   },
+   {
+    "name": "SAYOTE",
+    "qty": 1,
+    "amount": 2800
+   },
+   {
+    "name": "DISHWASHING 250ML",
+    "qty": 1,
+    "amount": 4675
+   },
+   {
+    "name": "COFFEE 3IN1 10S",
+    "qty": 1,
+    "amount": 13800
+   }
+  ],
+  "discount": 0,
+  "merchant": "PUREGOLD PRICE CLUB",
+  "total": 85425,
+  "cash": 100000,
+  "change": 14575,
+  "vatable": 44754,
+  "vat": 5371,
+  "vat_exempt": 35300,
+  "date": "2026-12-18",
+  "misread_rows": [
+   13
+  ]
+ },
+ "fastfood": {
+  "items": [
+   {
+    "name": "CHICKENJOY 1PC",
+    "qty": 2,
+    "amount": 19800
+   },
+   {
+    "name": "JOLLY SPAGHETTI",
+    "qty": 1,
+    "amount": 7000
+   },
+   {
+    "name": "YUMBURGER",
+    "qty": 1,
+    "amount": 4500
+   },
+   {
+    "name": "COKE MISMO",
+    "qty": 2,
+    "amount": 3000
+   }
+  ],
+  "discount": 0,
+  "merchant": "JOLLIBEE KATIPUNAN",
+  "total": 34300,
+  "vatable": 30625,
+  "vat": 3675,
+  "date": "2026-12-17",
+  "misread_rows": [
+   11
+  ]
+ },
+ "fuel": {
+  "items": [
+   {
+    "name": "XTRA ADVANCE",
+    "qty": 1,
+    "amount": 20000
+   }
+  ],
+  "discount": 0,
+  "merchant": "PETRON KATIPUNAN",
+  "fuel": {
+   "milliliters": 3254,
+   "price_per_liter": 6145
+  },
+  "total": 20000,
+  "cash": 20000,
+  "change": 0,
+  "vatable": 17857,
+  "vat": 2143,
+  "date": "2026-12-16",
+  "misread_rows": []
+ },
+ "pharmacy": {
+  "items": [
+   {
+    "name": "BIOGESIC 500MG 10S",
+    "qty": 1,
+    "amount": 5500
+   },
+   {
+    "name": "NEOZEP FORTE 10S",
+    "qty": 1,
+    "amount": 6200
+   },
+   {
+    "name": "METFORMIN 500MG 30S",
+    "qty": 1,
+    "amount": 21000
+   },
+   {
+    "name": "ALCOHOL 70% 250ML",
+    "qty": 1,
+    "amount": 7800
+   }
+  ],
+  "discount": 0,
+  "merchant": "MERCURY DRUG",
+  "total": 40500,
+  "vatable": 17411,
+  "vat": 2089,
+  "vat_exempt": 21000,
+  "date": "2026-12-15",
+  "misread_rows": [
+   9
+  ]
+ },
+ "senior": {
+  "items": [
+   {
+    "name": "FRIED CHICKEN WHOLE",
+    "qty": 1,
+    "amount": 62000
+   },
+   {
+    "name": "PANCIT CANTON PLATTER",
+    "qty": 1,
+    "amount": 34000
+   },
+   {
+    "name": "SINIGANG NA BABOY",
+    "qty": 1,
+    "amount": 16000
+   }
+  ],
+  "discount": 32000,
+  "merchant": "MAX'S RESTAURANT",
+  "subtotal": 112000,
+  "total": 80000,
+  "cash": 100000,
+  "change": 20000,
+  "vat_exempt": 100000,
+  "date": "2026-12-14",
+  "misread_rows": []
+ },
+ "nonvat": {
+  "items": [
+   {
+    "name": "PANDESAL",
+    "qty": 20,
+    "amount": 5000
+   },
+   {
+    "name": "ENSAYMADA",
+    "qty": 2,
+    "amount": 3000
+   },
+   {
+    "name": "SPANISH BREAD",
+    "qty": 4,
+    "amount": 2400
+   }
+  ],
+  "discount": 0,
+  "merchant": "ANNIE'S BAKESHOP",
+  "total": 10400,
+  "cash": 20000,
+  "change": 9600,
+  "vat_exempt": 10400,
+  "date": "2026-12-18",
+  "misread_rows": [
+   10
+  ]
+ }
+}

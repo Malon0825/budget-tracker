@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Budget: know what’s safe to spend</title>
+<meta name="description" content="A private budget tracker for Android, made for peso paydays. See what’s safe to spend until the next pay, log a spend in seconds, and keep your records on your phone.">
+<meta name="theme-color" content="#07070A">
+<meta property="og:title" content="Budget: know what’s safe to spend">
+<meta property="og:description" content="A private budget tracker for Android, made for peso paydays.">
+<meta property="og:image" content="https://malon0825.github.io/budget-tracker/site/home.webp">
+<link rel="icon" href="site/icon.webp" type="image/webp">
+<link rel="preload" href="site/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site/site.css">
+</head>
+<body>
+<div class="light" aria-hidden="true"><i class="l1"></i><i class="l2"></i><i class="l3"></i></div>
+
+<header class="bar glass">
+  <a class="brand" href="#top"><img src="site/icon.webp" width="30" height="30" alt="">Budget</a>
+  <nav aria-label="Page">
+    <a href="#try">Try it</a><a href="#does">What it does</a><a href="#private">Privacy</a>
+  </nav>
+  <a class="btn small" href="#install">Get the app</a>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="pitch">
+      <h1>Know what’s safe to spend until payday.</h1>
+      <p class="lead">Budget sets aside your bills, loans and card dues first, then shows the one number that’s really yours to use. Your records stay on your phone.</p>
+      <div class="ctas">
+        <a class="btn" data-apk href="https://github.com/Malon0825/budget-tracker/releases/latest/download/Budget.apk">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+          Download for Android</a>
+        <a class="btn ghost" href="#install">How to install</a>
+      </div>
+      <p class="meta">Version 1.0.0 · 36 MB · Android 8 or newer, 64-bit</p>
+    </div>
+
+    <div class="stage">
+      <div class="phone" id="phone">
+        <div class="screen">
+          <img id="shotA" class="on" src="site/home.webp" width="822" height="1828" alt="Home screen: ₱9,622 safe to spend until next pay">
+          <img id="shotB" src="site/home.webp" width="822" height="1828" alt="" aria-hidden="true">
+          <div class="taps" role="tablist" aria-label="App screens">
+            <button role="tab" aria-selected="true" data-s="home">Home</button>
+            <button role="tab" aria-selected="false" data-s="insights">Insights</button>
+            <button role="tab" aria-selected="false" data-s="quickadd">Quick add</button>
+            <button role="tab" aria-selected="false" data-s="loans">Loans</button>
+            <button role="tab" aria-selected="false" data-s="assistant">Assistant</button>
+          </div>
+        </div>
+        <span class="sheen" aria-hidden="true"></span>
+      </div>
+      <p class="cap" id="cap" aria-live="polite">Home: what’s safe, and what today looks like. Tap the phone's own tabs.</p>
+    </div>
+  </section>
+
+  <section id="try" class="try">
+    <div>
+      <h2>Ask before you buy</h2>
+      <p>The day's budget is ₱740 and ₱320 is already gone. Drag to see where another spend would land, the same check the app makes before you save.</p>
+      <label class="slide" for="amt"><span>Spend another</span><output id="amtOut" for="amt">₱180</output></label>
+      <input id="amt" type="range" min="0" max="900" step="10" value="180">
+      <div class="quick" aria-label="Common spends">
+        <button data-a="120">Milk tea ₱120</button><button data-a="300">Gas ₱300</button><button data-a="420">Dinner ₱420</button><button data-a="650">Groceries ₱650</button>
+      </div>
+    </div>
+    <div class="glass tank" id="tank" data-s="ok">
+      <div class="water" aria-hidden="true"><i></i><i></i></div>
+      <div class="tankin">
+        <span class="badge" id="badge">✓ On track</span>
+        <div class="left" id="left">₱240</div>
+        <div class="leftl" id="leftl">left for today</div>
+        <p id="say">This fits. You’d still have ₱240 for the rest of the day.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="does" class="does">
+    <h2>Built around how peso paydays work</h2>
+    <div class="grid">
+      <article class="glass g-log">
+        <h3>Payments can log themselves</h3>
+        <p>Allow it, and Budget reads payment messages from GCash, Maya, ShopeePay, RCBC and BPI. Every entry has an undo. Tap a message:</p>
+        <div class="msgs">
+          <button class="msg" aria-pressed="true" data-n="Petron" data-a="₱300.00" data-c="Fuel" data-w="GCash">You have paid P300.00 to PETRON.</button>
+          <button class="msg" aria-pressed="false" data-n="Mang Inasal" data-a="₱185.00" data-c="Restaurant" data-w="Maya">You paid ₱185.00 to Mang Inasal.</button>
+          <button class="msg" aria-pressed="false" data-n="Puregold" data-a="₱1,240.50" data-c="Groceries" data-w="RCBC Visa">Your RCBC card was used for PHP 1,240.50 at PUREGOLD.</button>
+        </div>
+        <div class="parsed" id="parsed" aria-live="polite"><span class="auto">Auto</span><b>Petron</b><span class="cat">Fuel · GCash</span><b class="pa">₱300.00</b></div>
+      </article>
+      <article class="glass g-rcp">
+        <h3>Point it at a receipt</h3>
+        <p>The phone reads the total, checks that the items add up, and marks anything it isn’t sure of. You confirm before it saves.</p>
+        <div class="rcp" aria-hidden="true"><span class="scan"></span><i>RICE 5KG<b>265.00</b></i><i>COFFEE<b>98.50</b></i><i>EGGS 12S<b>109.00</b></i><i class="t">TOTAL<b>472.50</b></i></div>
+      </article>
+      <article class="glass g-debt">
+        <h3>See the month you’re debt-free</h3>
+        <p>Loans, PayLater and cards in one plan. Add extra each month and watch the date move.</p>
+        <label class="slide" for="extra"><span>Extra each month</span><output id="exOut" for="extra">₱1,000</output></label>
+        <input id="extra" type="range" min="0" max="5000" step="250" value="1000">
+        <div class="free"><span id="free">14 months</span><small>to clear a ₱40,000 balance at ₱2,000 a month plus your extra, before interest</small></div>
+      </article>
+      <article class="glass g-goal">
+        <h3>Goals that unlock one level at a time</h3>
+        <p>From tracking for 30 days to a full emergency fund. A missed month never drops your level.</p>
+        <ol class="ladder" id="ladder"><li>Know your numbers</li><li>Never late</li><li>Starter buffer</li><li>Stop the bleed</li><li>Debt attack</li><li>One month safe</li></ol>
+      </article>
+    </div>
+  </section>
+
+  <section id="private" class="priv">
+    <div>
+      <h2>Your money is your business</h2>
+      <p>No account, no ads, no analytics and no server. The database is encrypted with a key held by the phone's own secure storage, and the app opens with your fingerprint or screen lock if you use one.</p>
+    </div>
+    <dl class="glass">
+      <div><dt>Spending, balances, debts</dt><dd class="stay">Stay on the phone</dd></div>
+      <div><dt>Receipts and payment messages</dt><dd class="stay">Read on the phone</dd></div>
+      <div><dt>Assistant</dt><dd class="stay">Runs on the phone</dd></div>
+      <div><dt>Optional AI model files</dt><dd>Downloaded once, if you ask</dd></div>
+      <div><dt>Live voice</dt><dd>Audio goes to Deepgram, only with your own key</dd></div>
+    </dl>
+  </section>
+
+  <section id="install" class="inst">
+    <div class="glass box">
+      <h2>Install it in a minute</h2>
+      <ol>
+        <li><b>Download</b> the installer on your Android phone.</li>
+        <li><b>Open it.</b> If Android asks, allow your browser to install apps.</li>
+        <li><b>Set up.</b> Rough numbers are fine: paydays, accounts, cards and loans.</li>
+      </ol>
+      <a class="btn" data-apk href="https://github.com/Malon0825/budget-tracker/releases/latest/download/Budget.apk">Download Budget</a>
+      <details><summary>Check the file</summary><p>SHA-256</p><code>e4a6709069cff8069497ee6c0ee9b1ed467317696208c1d105b68c34145ec44f</code></details>
+      <p class="note">To let payments log themselves, open the phone's App info for Budget, choose “Allow restricted settings”, then turn on notification access inside the app. Save a backup now and then: without one, your phone has the only copy.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>Budget gives general information about your own numbers. It isn’t financial advice and never moves money. Screens show sample data.</span>
+  <a href="https://github.com/Malon0825/budget-tracker">Source on GitHub</a>
+</footer>
+<script src="site/site.js" defer></script>
+</body>
+</html>
